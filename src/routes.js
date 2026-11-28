@@ -28,7 +28,12 @@ import {
     showCategoriesPage,
     showCategoryDetailsPage,
     showAssignCategoriesForm,
-    processAssignCategoriesForm
+    processAssignCategoriesForm,
+    showNewCategoryForm,
+    processNewCategoryForm,
+    showEditCategoryForm,
+    processEditCategoryForm,
+    categoryValidation
 } from './controllers/categories.js';
 
 import { testErrorPage } from './controllers/errors.js';
@@ -84,6 +89,18 @@ router.get('/categories', showCategoriesPage);
 
 // Render the details of a specific category
 router.get('/category/:id', showCategoryDetailsPage);
+
+// Render the new category form
+router.get('/new-category', showNewCategoryForm);
+
+// Handle new category form submission
+router.post('/new-category', categoryValidation, processNewCategoryForm);
+
+// Render the edit category form
+router.get('/edit-category/:id', showEditCategoryForm);
+
+// Handle edit category form submission
+router.post('/edit-category/:id', categoryValidation, processEditCategoryForm);
 
 // Render the assign categories form
 router.get('/assign-categories/:projectId', showAssignCategoriesForm);
