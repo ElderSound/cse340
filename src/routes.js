@@ -36,6 +36,18 @@ import {
     categoryValidation
 } from './controllers/categories.js';
 
+// W05 - User registration, login, dashboard, and authorization
+import {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    showLoginForm,
+    processLoginForm,
+    processLogout,
+    requireLogin,
+    requireRole,
+    showDashboard
+} from './controllers/users.js';
+
 import { testErrorPage } from './controllers/errors.js';
 
 // Create Express router
@@ -55,16 +67,16 @@ router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 
 // Render the new organization form
-router.get('/new-organization', showNewOrganizationForm);
+router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
 
 // Handle new organization form submission
-router.post('/new-organization', organizationValidation, processNewOrganizationForm);
+router.post('/new-organization', requireRole('admin'), organizationValidation, processNewOrganizationForm);
 
 // Render the edit organization form
-router.get('/edit-organization/:id', showEditOrganizationForm);
+router.get('/edit-organization/:id', requireRole('admin'), showEditOrganizationForm);
 
 // Handle edit organization form submission
-router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
+router.post('/edit-organization/:id', requireRole('admin'), organizationValidation, processEditOrganizationForm);
 
 // Render the upcoming projects page
 router.get('/projects', showProjectsPage);
@@ -73,16 +85,16 @@ router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
 
 // Render the new project form
-router.get('/new-project', showNewProjectForm);
+router.get('/new-project', requireRole('admin'), showNewProjectForm);
 
 // Handle new project form submission
-router.post('/new-project', projectValidation, processNewProjectForm);
+router.post('/new-project', requireRole('admin'), projectValidation, processNewProjectForm);
 
 // Render the edit project form
-router.get('/edit-project/:id', showEditProjectForm);
+router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
 
 // Handle edit project form submission
-router.post('/edit-project/:id', projectValidation, processEditProjectForm);
+router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
 
 // Render the categories page
 router.get('/categories', showCategoriesPage);
@@ -91,22 +103,56 @@ router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 
 // Render the new category form
-router.get('/new-category', showNewCategoryForm);
+router.get('/new-category', requireRole('admin'), showNewCategoryForm);
 
 // Handle new category form submission
-router.post('/new-category', categoryValidation, processNewCategoryForm);
+router.post('/new-category', requireRole('admin'), categoryValidation, processNewCategoryForm);
 
 // Render the edit category form
-router.get('/edit-category/:id', showEditCategoryForm);
+router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
 
 // Handle edit category form submission
-router.post('/edit-category/:id', categoryValidation, processEditCategoryForm);
+router.post('/edit-category/:id', requireRole('admin'), categoryValidation, processEditCategoryForm);
 
 // Render the assign categories form
-router.get('/assign-categories/:projectId', showAssignCategoriesForm);
+router.get('/assign-categories/:projectId', requireRole('admin'), showAssignCategoriesForm);
 
 // Handle category assignments
-router.post('/assign-categories/:projectId', processAssignCategoriesForm);
+router.post('/assign-categories/:projectId', requireRole('admin'), processAssignCategoriesForm);
+
+
+// ========================================
+// W05 - User Registration
+// ========================================
+
+// Render the user registration form
+router.get('/register', showUserRegistrationForm);
+
+// Handle user registration form submission
+router.post('/register', processUserRegistrationForm);
+
+
+// ========================================
+// W05 - User Login
+// ========================================
+
+// Render the login form
+router.get('/login', showLoginForm);
+
+// Handle login form submission
+router.post('/login', processLoginForm);
+
+// Handle user logout
+router.get('/logout', processLogout);
+
+
+// ========================================
+// W05 - Protected Dashboard
+// ========================================
+
+// Render the dashboard for logged-in users
+router.get('/dashboard', requireLogin, showDashboard);
+
 
 // Test route for 500 errors
 router.get('/test-error', testErrorPage);

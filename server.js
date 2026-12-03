@@ -71,6 +71,16 @@ app.use((req, res, next) => {
 
 // Middleware to make NODE_ENV available to all templates
 app.use((req, res, next) => {
+    // W05 - Check if the user is logged in
+    res.locals.isLoggedIn = false;
+
+    if (req.session && req.session.user) {
+        res.locals.isLoggedIn = true;
+    }
+
+    // W05 - Make the current user and role available to all templates
+    res.locals.user = req.session?.user || null;
+
     res.locals.NODE_ENV = NODE_ENV;
 
     next();
