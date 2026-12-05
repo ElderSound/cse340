@@ -1,6 +1,6 @@
 
 import bcrypt from 'bcrypt';
-import { createUser, authenticateUser } from '../models/users.js';
+import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
 
 // ========================================
 // User Registration
@@ -121,6 +121,13 @@ const requireRole = (role) => {
         // Check if the user has the required role
         if (req.session.user.role_name !== role) {
             req.flash('error', 'You do not have permission to access this page.');
+
+            // W05 Assignment - Redirect non-admin users to the dashboard.
+            // I kept the original redirect for other administrative routes.
+            if (req.path === '/users') {
+                return res.redirect('/dashboard');
+            }
+
             return res.redirect('/');
         }
 
@@ -147,6 +154,26 @@ const showDashboard = (req, res) => {
 
 
 // ========================================
+// W05 Assignment - Users List
+// ========================================
+
+// Show all registered users for administrators
+const showUsersPage = async (req, res, next) => {
+    try {
+        const users = await getAllUsers();
+
+        res.render('users', {
+            title: 'Registered Users',
+            users
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+// ========================================
 // Exports
 // ========================================
 
@@ -158,5 +185,6 @@ export {
     processLogout,
     requireLogin,
     requireRole,
-    showDashboard
+    showDashboard,
+    showUsersPage
 };

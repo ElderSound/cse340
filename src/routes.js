@@ -45,7 +45,8 @@ import {
     processLogout,
     requireLogin,
     requireRole,
-    showDashboard
+    showDashboard,
+    showUsersPage
 } from './controllers/users.js';
 
 import { testErrorPage } from './controllers/errors.js';
@@ -152,6 +153,14 @@ router.get('/logout', processLogout);
 
 // Render the dashboard for logged-in users
 router.get('/dashboard', requireLogin, showDashboard);
+
+
+// ========================================
+// W05 Assignment - Users List
+// ========================================
+
+// Render the registered users page for administrators only
+router.get('/users', requireRole('admin'), showUsersPage);
 
 
 // Test route for 500 errors
