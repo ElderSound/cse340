@@ -452,3 +452,122 @@ main form button[type="submit"]:focus-visible {
         font-size: 0.85rem;
     }
 }
+
+
+/* ========================================
+   W06 - Project Volunteering
+   ======================================== */
+
+/* Volunteering section on project details and dashboard */
+.volunteer-section {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+}
+
+.volunteer-section h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.volunteer-section p {
+    margin: 0.75rem 0;
+}
+
+/* Confirmation that the user is volunteering */
+.volunteer-status {
+    display: inline-block;
+    padding: 0.6rem 0.9rem;
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Volunteer registration and removal buttons */
+.volunteer-section form {
+    margin-top: 1rem;
+}
+
+main form button.volunteer-button {
+    padding: 0.75rem 1.3rem;
+    background: var(--primary);
+    color: var(--surface);
+    border: none;
+    border-bottom: 4px solid var(--accent);
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+main form button.volunteer-button:hover {
+    background: var(--hover-primary);
+    transform: translateY(-2px);
+}
+
+main form button.volunteer-button:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+/* List of volunteer projects on the dashboard */
+.volunteer-project-list {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    list-style: none;
+}
+
+.volunteer-project-item {
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    border-radius: 4px;
+}
+
+.volunteer-project-item h3 {
+    margin: 0 0 0.8rem;
+    color: var(--primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+}
+
+.volunteer-project-item p {
+    margin: 0.35rem 0;
+}
+
+.volunteer-project-item form {
+    margin-top: 1.25rem;
+}
+
+/* Responsive volunteering styles */
+@media (max-width: 700px) {
+    .volunteer-section {
+        padding: 1.25rem;
+    }
+
+    .volunteer-project-item {
+        padding: 1rem;
+    }
+
+    main form button.volunteer-button {
+        width: 100%;
+    }
+}
+
+/* Accessibility for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    main form button.volunteer-button {
+        transition: none;
+    }
+}

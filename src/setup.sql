@@ -241,3 +241,27 @@ CREATE TABLE users (
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+
+-- ========================================
+-- W06 - Additional Feature: Volunteering
+-- ========================================
+
+-- ========================================
+-- 8. Project Volunteers Table
+-- ========================================
+-- Many-to-many relationship between users and projects.
+-- A user can volunteer for multiple projects,
+-- and a project can have multiple volunteers.
+CREATE TABLE project_volunteers (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+
+    PRIMARY KEY (user_id, project_id),
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(user_id),
+
+    FOREIGN KEY (project_id)
+        REFERENCES project(project_id)
+);

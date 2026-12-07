@@ -1,6 +1,7 @@
 
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getVolunteerProjectsByUserId } from '../models/projects.js';
 
 // ========================================
 // User Registration
@@ -142,14 +143,25 @@ const requireRole = (role) => {
 // ========================================
 
 // Show the dashboard for logged-in users
-const showDashboard = (req, res) => {
-    const user = req.session.user;
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
 
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email
-    });
+        // W06 - Retrieve the user's volunteer projects
+        const volunteerProjects = await getVolunteerProjectsByUserId(
+            user.user_id
+        );
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            volunteerProjects
+        });
+
+    } catch (error) {
+        next(error);
+    }
 };
 
 

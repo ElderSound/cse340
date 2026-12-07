@@ -180,6 +180,90 @@ const updateProject = async (projectId, title, description, location, date, orga
     return result.rows[0].project_id;
 };
 
+
+// ========================================
+// W06 - Additional Feature: Volunteering
+// ========================================
+
+/*
+ * Add a user as a volunteer for a service project.
+ * Prevent duplicate registrations using ON CONFLICT.
+ */
+const addProjectVolunteer = async (userId, projectId) => {
+    const query = `
+        INSERT INTO public.project_volunteers (user_id, project_id)
+        VALUES ($1, $2)
+        ON CONFLICT (user_id, project_id) DO NOTHING
+        RETURNING project_id;
+    `;
+
+    const queryParams = [userId, projectId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows.length > 0;
+};
+
+/*
+ * Remove a user from a service project's volunteers.
+ */
+const removeProjectVolunteer = async (userId, projectId) => {
+    const query = `
+        DELETE FROM public.project_volunteers
+        WHERE user_id = $1
+          AND project_id = $2
+        RETURNING project_id;
+    `;
+
+    const queryParams = [userId, projectId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows.length > 0;
+};
+
+/*
+ * Retrieve all projects a user has volunteered for.
+ */
+const getVolunteerProjectsByUserId = async (userId) => {
+    const query = `
+        SELECT
+            p.project_id,
+            p.title,
+            p.description,
+            p.location,
+            p.date,
+            o.name AS organization_name
+        FROM public.project_volunteers AS pv
+        INNER JOIN public.project AS p
+            ON pv.project_id = p.project_id
+        INNER JOIN public.organization AS o
+            ON p.organization_id = o.organization_id
+        WHERE pv.user_id = $1
+        ORDER BY p.date ASC, p.project_id ASC;
+    `;
+
+    const queryParams = [userId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows;
+};
+
+/*
+ * Check if a user is already volunteering for a project.
+ */
+const isProjectVolunteer = async (userId, projectId) => {
+    const query = `
+        SELECT 1
+        FROM public.project_volunteers
+        WHERE user_id = $1
+          AND project_id = $2;
+    `;
+
+    const queryParams = [userId, projectId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows.length > 0;
+};
+
 export {
     getAllProjects,
     getProjectsByOrganizationId,
@@ -187,5 +271,9 @@ export {
     getProjectDetails,
     getProjectsByCategoryId,
     createProject,
-    updateProject
+    updateProject,
+    addProjectVolunteer,
+    removeProjectVolunteer,
+    getVolunteerProjectsByUserId,
+    isProjectVolunteer
 };

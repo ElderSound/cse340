@@ -21,7 +21,9 @@ import {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
-    projectValidation
+    projectValidation,
+    processAddProjectVolunteer,
+    processRemoveProjectVolunteer
 } from './controllers/projects.js';
 
 import {
@@ -161,6 +163,17 @@ router.get('/dashboard', requireLogin, showDashboard);
 
 // Render the registered users page for administrators only
 router.get('/users', requireRole('admin'), showUsersPage);
+
+
+// ========================================
+// W06 - Additional Feature: Volunteering
+// ========================================
+
+// Register the logged-in user as a project volunteer
+router.post('/project/:id/volunteer', requireLogin, processAddProjectVolunteer);
+
+// Remove the logged-in user from a project
+router.post('/project/:id/remove-volunteer', requireLogin, processRemoveProjectVolunteer);
 
 
 // Test route for 500 errors
